@@ -20,8 +20,8 @@ DIST = ROOT / "dist"
 # Configuration — edit these before going live
 # ----------------------------------------------------------------------------
 SITE_URL = "https://muexe.com"
-ADSENSE_CLIENT = ""          # e.g. "ca-pub-1234567890123456" (leave empty = placeholder)
-ADSENSE_SLOT = ""            # e.g. "0000000000"
+ADSENSE_CLIENT = "ca-pub-3949396792568434"  # Google AdSense publisher ID (auto ads)
+ADSENSE_SLOT = ""            # e.g. "0000000000" (manual ad unit; optional)
 GA_ID = "G-DDDXLQK1N1"       # Google Analytics 4 Measurement ID
 INDEXNOW_KEY = "d9b51c2aeece41c6b16a94cd2ecb0328"  # IndexNow key (Bing/Yandex instant indexing)
 YEAR = str(date.today().year)
@@ -84,7 +84,9 @@ def render_footer() -> str:
 
 
 def ad_slot() -> str:
-    if ADSENSE_CLIENT:
+    # A manual ad unit is rendered only when BOTH client and slot are set.
+    # Auto ads (client only) insert ads automatically — no <ins> required.
+    if ADSENSE_CLIENT and ADSENSE_SLOT:
         ins = (
             f'<ins class="adsbygoogle" style="display:block" '
             f'data-ad-client="{ADSENSE_CLIENT}" data-ad-slot="{ADSENSE_SLOT}" '
@@ -94,10 +96,7 @@ def ad_slot() -> str:
             f'<div class="ad-slot"><span class="ad-label">Advertisement</span>'
             f'{ins}<script>(adsbygoogle = window.adsbygoogle || []).push({{}});</script></div>'
         )
-    return (
-        '<div class="ad-slot"><span class="ad-label">Advertisement</span>'
-        'AdSense slot placeholder — set ADSENSE_CLIENT in build.py</div>'
-    )
+    return ""
 
 
 def analytics_head() -> str:
