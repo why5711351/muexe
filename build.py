@@ -647,6 +647,13 @@ def build_headers() -> str:
     )
 
 
+def build_ads_txt() -> str:
+    """AdSense ads.txt — declares site authorization for the publisher. Must be
+    served at the site root (/ads.txt) so AdSense can verify ad inventory."""
+    pub = ADSENSE_CLIENT.replace("ca-", "", 1)  # ca-pub-XXX -> pub-XXX
+    return f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n"
+
+
 def build_redirects() -> str:
     """301 .html → clean URL for every page so old/crawled URLs collapse onto
     the canonical extensionless form (Cloudflare Pages also serves these
@@ -692,6 +699,7 @@ def main():
     (DIST / "assets" / "search.json").write_text(build_search_index(), encoding="utf-8")
     (DIST / "_redirects").write_text(build_redirects(), encoding="utf-8")
     (DIST / "_headers").write_text(build_headers(), encoding="utf-8")
+    (DIST / "ads.txt").write_text(build_ads_txt(), encoding="utf-8")
     # IndexNow key file (verifies ownership for Bing/Yandex instant indexing)
     (DIST / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n", encoding="utf-8")
 
