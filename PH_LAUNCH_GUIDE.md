@@ -30,16 +30,14 @@
 ### 2. Description（产品描述，直接整段粘贴）
 
 ```
-Muexe is a collection of 23 free online tools that run 100% in your browser —
-no sign-up, no downloads, and your files never leave your device.
+Muexe is a collection of 23 free online tools that run 100% in your browser — no sign-up, no downloads, and your files never leave your device.
 
-Image tools: compress, resize, crop, convert (PNG↔JPG), image-to-PDF, QR code generator
-Calculators: mortgage, mortgage payoff, loan, BMI, age, tip, percentage, date
-Developer: JSON formatter, Base64, URL encoder, UUID, password generator
-Converters & text: word counter, case converter, YouTube AI summarizer
+Image: compress, resize, crop, PNG↔JPG, image-to-PDF, QR codes
+Calculators: mortgage, loan, BMI, age, tip, percentage, date
+Dev: JSON formatter, Base64, URL encoder, UUID, password generator
+Text: word counter, case converter, YouTube AI summarizer
 
-Built with a privacy-first philosophy: everything is client-side, so it's fast
-and nothing gets uploaded.
+Privacy-first: everything is client-side, fast, and nothing gets uploaded.
 ```
 
 ### 3. 图标
@@ -81,8 +79,10 @@ Happy to answer any questions 🙌
 
 ## 三、操作步骤（5 分钟）
 
+### 第 0 步：先确认账号能发布（关键，见下方「账号权限」）
+
 1. 登录 https://www.producthunt.com
-2. 右上角点 **「Post」**（或直接访问 https://www.producthunt.com/posts/new ）
+2. 右上角点 **「Submit」**（新版按钮名，旧版叫 Post；或直接访问 https://www.producthunt.com/posts/new ）
 3. 按上面的表格逐项填写
 4. 上传图标 + 4 张截图
 5. 选择发布方式：**Schedule**（预约时间，推荐）或 **Publish now**
@@ -106,7 +106,20 @@ Happy to answer any questions 🙌
 - ⚠️ **产品名（Muexe）和 URL（muexe.com）发布后无法修改**，提交前务必核对。
 - 图标必须 PNG、512×512 以上（我们的正好 512×512）。
 - 截图建议横向 1280×800 以上（我们的 1440 宽，符合）。
-- 如果账号是新建的，建议先完善头像/简介、关注几个产品，避免被判定为水军。
+
+## 六、账号权限门槛（找不到 Submit 按钮的原因）
+
+Product Hunt 对发布有账号限制，**如果你右上角看不到「Submit」按钮，多半是下面之一**：
+
+| 原因 | 说明 | 解决 |
+|------|------|------|
+| **按钮改名了** | 新版界面按钮叫 **Submit**，不是 Post | 直接找右上角「Submit」 |
+| **新账号要等 1 周** ⭐最常见 | 新注册的个人账号必须等 **7 天**才能发布，这期间看不到/点不了 Submit | 见下方「最快绕过」 |
+| **注册成了公司账号** | 用品牌名/域名当用户名会被判为「公司账号」，永远不能发布 | 改成个人账号（补全姓名+头像+简介） |
+
+**最快绕过 1 周等待**：订阅 Product Hunt 的 **newsletter**（邮件订阅），可**立即**获得发布权限，不用等 7 天。
+
+**验证方法**：直接访问 https://www.producthunt.com/posts/new —— 如果被跳转到一个「get access to post / 如何获得发布权限」的说明页，就证实是账号权限问题，按上面解决即可。
 
 ---
 
