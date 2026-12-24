@@ -21,3 +21,8 @@ Desktop.ini
 env.txt
 check.txt
 smoke.txt
+
+# Product Hunt launch assets (local-only, not part of the site build)
+assets/img/app-icon.png
+assets/img/ph-screenshots/
+_gen_ph_icon.py
