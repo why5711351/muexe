@@ -1,0 +1,49 @@
+{
+  "posts": [
+    {
+      "slug": "how-to-compress-images-without-losing-quality",
+      "title": "How to Compress Images Without Losing Quality (2026 Guide)",
+      "description": "Learn how to compress JPEG, PNG and WebP images to a smaller file size without visible quality loss. A step-by-step guide to faster web pages and smaller email attachments.",
+      "keywords": "how to compress image, reduce image file size, compress image without losing quality, image compression, smaller image files",
+      "date": "2026-12-24",
+      "tool_slug": "image-compressor",
+      "category": "image"
+    },
+    {
+      "slug": "jpg-vs-png",
+      "title": "JPG vs PNG: Which Format Should You Use?",
+      "description": "JPG vs PNG explained simply: file size, transparency, image quality and when to use each format. Plus how to convert between JPG and PNG in seconds.",
+      "keywords": "jpg vs png, png vs jpg, jpg or png, difference between jpg and png, jpg vs png file size",
+      "date": "2026-12-24",
+      "tool_slug": "jpg-to-png",
+      "category": "converters"
+    },
+    {
+      "slug": "how-to-convert-images-to-pdf",
+      "title": "How to Convert Images to PDF (Free, No Sign-up)",
+      "description": "Convert JPG, PNG and WebP images into a single PDF in seconds. Step-by-step guide with tips on page size, image order and keeping the file size down.",
+      "keywords": "convert image to pdf, jpg to pdf, png to pdf, image to pdf converter, combine images into pdf",
+      "date": "2026-12-24",
+      "tool_slug": "image-to-pdf",
+      "category": "converters"
+    },
+    {
+      "slug": "json-formatter-guide",
+      "title": "JSON Formatter: How to Beautify and Validate JSON Online",
+      "description": "A practical guide to formatting, beautifying and validating JSON. Learn what JSON is, why formatting matters, and how to spot and fix the most common syntax errors.",
+      "keywords": "json formatter, json validator, beautify json, format json online, json pretty print",
+      "date": "2026-12-24",
+      "tool_slug": "json-formatter",
+      "category": "text"
+    },
+    {
+      "slug": "how-to-create-a-qr-code",
+      "title": "How to Create a QR Code for Free (Step by Step)",
+      "description": "Create a custom QR code for a URL, Wi-Fi network, menu or business card in seconds. Free, no sign-up, and it runs entirely in your browser.",
+      "keywords": "create qr code, free qr code generator, qr code for business, generate qr code online, custom qr code",
+      "date": "2026-12-24",
+      "tool_slug": "qr-code-generator",
+      "category": "image"
+    }
+  ]
+}

@@ -38,6 +38,9 @@ tools_by_cat = {c["key"]: [] for c in categories}
 for t in tools:
     tools_by_cat[t["category"]].append(t)
 
+blog_data = json.loads((SRC / "blog.json").read_text(encoding="utf-8"))
+blog_posts = blog_data["posts"]
+
 
 def read_partial(name: str) -> str:
     return (SRC / "partials" / name).read_text(encoding="utf-8")
@@ -178,10 +181,10 @@ def og_image(t=None) -> str:
     return f'{SITE_URL}/assets/img/og/og-home.png'
 
 
-def seo_head(t=None, is_home=False, title=None, desc=None, canonical=None, og_img=None) -> str:
+def seo_head(t=None, is_home=False, title=None, desc=None, canonical=None, og_img=None, keywords=None) -> str:
     t_title = title or (t["title"] if t else site["title"])
     t_desc = desc or (t["description"] if t else site["description"])
-    t_keywords = (t["keywords"] if t else site["keywords"])
+    t_keywords = keywords or (t["keywords"] if t else site["keywords"])
     t_canonical = canonical or (f'{SITE_URL}/{t["slug"]}' if t else SITE_URL + "/")
     t_og_img = og_img or og_image(t if t else None)
     return f"""
@@ -495,6 +498,100 @@ def build_static_pages():
     return pages
 
 
+def blog_page(post) -> str:
+    """Single blog article page. Reuses the site chrome but emits Article +
+    Breadcrumb structured data and a related-tool CTA instead of a tool widget."""
+    body_html = (SRC / "blog" / f'{post["slug"]}.html').read_text(encoding="utf-8")
+
+    tool = next((t for t in tools if t["slug"] == post.get("tool_slug")), None)
+    tool_cta = ""
+    if tool:
+        tool_cta = (
+            '<div class="blog-tool-cta"><span>Try it free — no sign-up</span>'
+            f'<a href="/{tool["slug"]}">{tool["icon"]} {tool["name"]} →</a>'
+            f'<p>{tool["short_desc"]}</p></div>'
+        )
+
+    article_jsonld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": post["title"],
+        "description": post["description"],
+        "datePublished": post["date"],
+        "dateModified": post["date"],
+        "author": {"@type": "Organization", "name": site["name"]},
+        "publisher": {"@type": "Organization", "name": site["name"],
+                      "logo": {"@type": "ImageObject", "url": f'{SITE_URL}/assets/img/favicon.svg'}},
+        "mainEntityOfPage": f'{SITE_URL}/blog/{post["slug"]}',
+    }, ensure_ascii=False)
+    breadcrumb_jsonld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": f'{SITE_URL}/blog/'},
+            {"@type": "ListItem", "position": 3, "name": post["title"], "item": f'{SITE_URL}/blog/{post["slug"]}'},
+        ],
+    }, ensure_ascii=False)
+
+    body = f"""
+<main class="container tool-main blog-post">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="sep">›</span><a href="/blog/">Blog</a><span class="sep">›</span><span>{post["title"]}</span>
+  </nav>
+  <article>
+    <h1>{post["title"]}</h1>
+    {body_html}
+    {tool_cta}
+  </article>
+</main>
+"""
+    return (
+        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n"
+        + seo_head(title=post["title"], desc=post["description"],
+                   canonical=f'{SITE_URL}/blog/{post["slug"]}', keywords=post["keywords"])
+        + f'<script type="application/ld+json">{article_jsonld}</script>'
+        + f'<script type="application/ld+json">{breadcrumb_jsonld}</script>'
+        + "\n</head>\n<body>\n"
+        + render_header() + body + render_footer()
+        + '<script src="/assets/js/main.js"></script>\n'
+        + "\n</body>\n</html>\n"
+    )
+
+
+def blog_index_page() -> str:
+    """Blog listing page (/blog/) with cards linking to every article."""
+    cards = "".join(
+        f'<div class="tool-card"><div class="tc-icon">📄</div>'
+        f'<h3><a href="/blog/{p["slug"]}">{p["title"]}</a></h3>'
+        f'<p>{p["description"]}</p></div>'
+        for p in blog_posts
+    )
+    body = f"""
+<main class="container tool-main">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="sep">›</span><span>Blog</span>
+  </nav>
+  <div class="tool-head">
+    <h1>Blog &amp; Guides</h1>
+    <p class="lead">Step-by-step guides and comparisons to help you get the most out of our free tools.</p>
+  </div>
+  <div class="tools-grid">{cards}</div>
+</main>
+"""
+    return (
+        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n"
+        + seo_head(title="Blog & Guides — Muexe",
+                   desc="Step-by-step guides and format comparisons from Muexe — free online tools.",
+                   canonical=f'{SITE_URL}/blog/',
+                   keywords="muexe blog, how to guides, image compression guide, jpg vs png, qr code guide")
+        + "\n</head>\n<body>\n"
+        + render_header() + body + render_footer()
+        + '<script src="/assets/js/main.js"></script>\n'
+        + "\n</body>\n</html>\n"
+    )
+
+
 # ----------------------------------------------------------------------------
 # Output files
 # ----------------------------------------------------------------------------
@@ -503,6 +600,8 @@ def build_sitemap() -> str:
     urls += [f'{SITE_URL}/{c.get("slug", c["key"])}' for c in categories]
     urls += [f'{SITE_URL}/{t["slug"]}' for t in tools]
     urls += [f"{SITE_URL}/{p}" for p in ["about", "privacy", "terms", "contact"]]
+    urls += [f'{SITE_URL}/blog/']
+    urls += [f'{SITE_URL}/blog/{p["slug"]}' for p in blog_posts]
     entries = "".join(
         f"<url><loc>{u}</loc><lastmod>{date.today().isoformat()}</lastmod>"
         f"<changefreq>weekly</changefreq><priority>{'1.0' if u.endswith('/') else '0.8'}</priority></url>"
@@ -724,6 +823,12 @@ def main():
     for slug, html in build_static_pages().items():
         (DIST / f"{slug}.html").write_text(html, encoding="utf-8")
 
+    # blog pages
+    (DIST / "blog").mkdir(exist_ok=True)
+    (DIST / "blog" / "index.html").write_text(blog_index_page(), encoding="utf-8")
+    for p in blog_posts:
+        (DIST / "blog" / f'{p["slug"]}.html').write_text(blog_page(p), encoding="utf-8")
+
     # SEO assets
     (DIST / "sitemap.xml").write_text(build_sitemap(), encoding="utf-8")
     (DIST / "robots.txt").write_text(build_robots(), encoding="utf-8")
@@ -735,7 +840,7 @@ def main():
     # IndexNow key file (verifies ownership for Bing/Yandex instant indexing)
     (DIST / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n", encoding="utf-8")
 
-    print(f"[OK] Built {len(tools)} tool pages + {len(categories)} category pages + home + static pages into {DIST}")
+    print(f"[OK] Built {len(tools)} tools + {len(categories)} categories + {len(blog_posts)} blog posts + home + static pages into {DIST}")
     print(f"[OK] sitemap.xml, robots.txt, search.json, _redirects, {INDEXNOW_KEY}.txt generated")
 
 

@@ -1,0 +1,51 @@
+<p>JSON is everywhere — every modern API, config file and web app relies on it. But a wall of minified JSON is almost impossible to read, and a single missing comma breaks everything. That's where a JSON formatter comes in. Here's what JSON is, why formatting matters, and how to beautify and validate it in seconds.</p>
+
+<h2>What is JSON?</h2>
+<p>JSON (JavaScript Object Notation) is a lightweight, text-based format for storing and exchanging data. It's built from just a few pieces: objects (<code>{ }</code>), arrays (<code>[ ]</code>), and key-value pairs separated by colons. Because it's both human-readable and machine-parseable, it has become the default language of APIs and web services.</p>
+
+<h2>Why format and validate JSON?</h2>
+<ul>
+  <li><strong>Readability</strong> — minified JSON squashes everything onto one line. Formatting adds indentation so you can actually understand the structure.</li>
+  <li><strong>Catch errors fast</strong> — a validator points to the exact position of a missing comma, unclosed bracket or trailing comma.</li>
+  <li><strong>Debug APIs</strong> — when an API response looks wrong, a formatted view reveals the problem in seconds.</li>
+  <li><strong>Document data</strong> — pretty-printed JSON is far easier to share with teammates or include in docs.</li>
+</ul>
+
+<h2>How to use a JSON formatter</h2>
+<p>An <a href="/json-formatter">online JSON formatter and validator</a> does the work instantly:</p>
+<ol>
+  <li>Open the <a href="/json-formatter">JSON Formatter</a> tool.</li>
+  <li>Paste your JSON into the input box.</li>
+  <li>The tool beautifies it with clean indentation and highlights any syntax error.</li>
+  <li>Fix any reported errors and re-check until it validates.</li>
+  <li>Copy the formatted JSON — or minify it again if you need a compact version.</li>
+</ol>
+
+<h2>5 common JSON errors (and how to fix them)</h2>
+<ul>
+  <li><strong>Trailing comma</strong> — <code>{"a": 1,}</code> is invalid. Remove the comma after the last item.</li>
+  <li><strong>Single quotes</strong> — JSON requires double quotes. <code>{'a': 1}</code> must be <code>{"a": 1}</code>.</li>
+  <li><strong>Unclosed bracket</strong> — every <code>{</code> needs a matching <code>}</code>, every <code>[</code> a matching <code>]</code>.</li>
+  <li><strong>Comments</strong> — standard JSON doesn't allow <code>// comments</code>. Remove them before validating.</li>
+  <li><strong>Unquoted keys</strong> — <code>{a: 1}</code> is invalid; keys must be quoted: <code>{"a": 1}</code>.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<details>
+  <summary>What does a JSON formatter do?</summary>
+  <p>It reformats minified or messy JSON into a neatly indented, human-readable structure, and it validates the syntax — flagging any errors with their exact location.</p>
+</details>
+<details>
+  <summary>Is JSON the same as JavaScript?</summary>
+  <p>No. JSON is a data format that borrows JavaScript's object syntax, but it's language-independent and is used by virtually every programming language.</p>
+</details>
+<details>
+  <summary>Can I validate JSON without uploading it anywhere?</summary>
+  <p>Yes — the formatter runs entirely in your browser, so your data never leaves your device.</p>
+</details>
+<details>
+  <summary>What's the difference between formatting and minifying?</summary>
+  <p>Formatting adds whitespace for readability; minifying removes all whitespace to make the data as small as possible for transmission. A good formatter does both.</p>
+</details>
+
+<p><strong>Related:</strong> working with encoded text? Try the <a href="/base64-encoder">Base64 encoder/decoder</a> or <a href="/url-encoder">URL encoder</a>.</p>
