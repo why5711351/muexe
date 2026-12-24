@@ -647,6 +647,37 @@ def build_headers() -> str:
     )
 
 
+def build_llms_txt() -> str:
+    """llms.txt — machine-readable guide for LLM/AI crawlers (GPTBot,
+    PerplexityBot, ClaudeBot, etc.). Helps AI assistants discover, understand
+    and cite the tools — a key traffic source for tool sites."""
+    lines = [
+        "# Muexe",
+        "",
+        f"> {site['description']}",
+        "",
+        f"Muexe is a free collection of {len(tools)} browser-based tools in "
+        f"{len(categories)} categories. Every tool runs 100% locally in the "
+        "browser — no sign-up, no uploads, files never leave the device.",
+        "",
+    ]
+    for c in categories:
+        lines.append(f"## {c['label']}")
+        for t in tools_by_cat[c["key"]]:
+            lines.append(f"- [{t['name']}]({SITE_URL}/{t['slug']}): {t['short_desc']}")
+        lines.append("")
+    lines += [
+        "## Pages",
+        f"- [Home]({SITE_URL}/)",
+        f"- [About]({SITE_URL}/about)",
+        f"- [Privacy Policy]({SITE_URL}/privacy)",
+        f"- [Terms of Use]({SITE_URL}/terms)",
+        f"- [Contact]({SITE_URL}/contact)",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def build_ads_txt() -> str:
     """AdSense ads.txt — declares site authorization for the publisher. Must be
     served at the site root (/ads.txt) so AdSense can verify ad inventory."""
@@ -700,6 +731,7 @@ def main():
     (DIST / "_redirects").write_text(build_redirects(), encoding="utf-8")
     (DIST / "_headers").write_text(build_headers(), encoding="utf-8")
     (DIST / "ads.txt").write_text(build_ads_txt(), encoding="utf-8")
+    (DIST / "llms.txt").write_text(build_llms_txt(), encoding="utf-8")
     # IndexNow key file (verifies ownership for Bing/Yandex instant indexing)
     (DIST / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n", encoding="utf-8")
 
